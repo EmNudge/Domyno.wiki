@@ -8,6 +8,7 @@ Working with iterables over pure arrays happens to provide us with numerous inst
 It should be noted that arrays are also iterables. This library provides functions that wrap around arrays without collecting into a new array until you decide to make it do so - a.k.a. lazy.
 
 ## Usage
+Regular use
 ```js
 import { map, filter } from 'domyno';
 
@@ -18,7 +19,21 @@ const filterIter = filter(mapIter, n => n < 15);
 // collect into an array. Can also use the collect() function or a for loop
 const newArr = [...filterIter];
 
-console.log(newArr)
+console.log(newArr); // [1, 4, 9]
+```
+
+Piped version
+```js
+import { pipeMap, pipeFilter, collect, pipe } from 'domyno';
+
+const arr = [1, 2, 3, 4, 5];
+const newArr = pipe(
+  pipeMap(n => n ** 2),    // curried version of map
+  pipeFilter(n => n < 15), // curried version of filter
+  collect                  // collects into an array
+);
+
+console.log(newArr); // [1, 4, 9]
 ```
 
 ## What Is This Improving On?
