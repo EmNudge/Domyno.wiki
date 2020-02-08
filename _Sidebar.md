@@ -1,0 +1,10 @@
+**Introduction**
+* [What Is This](https://github.com/EmNudge/Domyno/wiki#what-is-this)
+* [Improvements](https://github.com/EmNudge/Domyno/wiki#what-is-this-improving-on)
+
+**Array Mimicking Methods**
+* [Lazy Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#lazy-functions)
+* [Eager/Consumer Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#consumer-functions)
+
+**Custom Methods**
+* [misc](#)
