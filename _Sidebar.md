@@ -1,5 +1,5 @@
 ### Tutorials
-***
+
 [**Introduction**](https://github.com/EmNudge/Domyno/wiki)
 * [What Is This](https://github.com/EmNudge/Domyno/wiki#what-is-this)
 * [Improvements](https://github.com/EmNudge/Domyno/wiki#what-is-this-improving-on)
@@ -9,7 +9,7 @@
 [**Piping and Currying**](https://github.com/EmNudge/Domyno/wiki/Piping-and-Currying)
 
 ### Docs
-***
+
 [**Array Mimicking Methods**](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods)
 * [Lazy Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#lazy-functions)
 * [Eager/Consumer Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#consumer-functions)
