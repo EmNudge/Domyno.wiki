@@ -38,9 +38,11 @@ console.log(newArr); // [1, 4, 9]
 
 ## What Is This Improving On?
 
-[Radma](https://github.com/ramda/ramda) may be the first to come to mind for some. It's a fantastic library that enforces an entirely different paradigm of programming than what you may be used to, but it still relies on arrays as the underlying mechanism by which functions are applied.
+[`Radma`](https://github.com/ramda/ramda) may be the first to come to mind for some. It's a fantastic library that enforces an entirely different paradigm of programming than what you may be used to, but it still relies on arrays as the underlying mechanism by which functions are applied.
 
-[Iter tools](https://github.com/nvie/itertools.js/tree/master) was also one I personally came across during the production of this library. It is a port from python and thus can be argued to suffer slightly from design choices that fit another language a bit more.
+[`Itertools`](https://github.com/nvie/itertools.js/tree/master) was also one I personally came across during the production of this library. It is a port from python and thus can be argued to suffer slightly from design choices that fit another language a bit more.
+
+[`Wu.js`](https://fitzgen.github.io/wu.js) is another I came across that seems to fill a very similar goal. This is similar to [`Lazy-Iter`](https://github.com/EmNudge/Lazy-Iter), a lightweight class version of Domyno with very few methods. The improvement over `Wu` is that there are no classes involved, simply functions that can be applied to any iterable. Function composition may thusly suffer (without piping), but tree-shaking is vastly improved. You only need to pay for the code you're using, rather than the entire library.
 
 ### Mimicking JS
 This library specifically renames classical functional programming methods to fit better with the JS ones, so that experienced JS devs will already be mostly familiar with how the functions function. If you were previously unfamiliar, this library might instead have the side-effect of teaching you about JS Array prototype methods.
