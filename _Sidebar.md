@@ -6,5 +6,4 @@
 * [Lazy Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#lazy-functions)
 * [Eager/Consumer Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#consumer-functions)
 
-**Custom Methods**
-* [misc](#)
+[**Custom Methods**](https://github.com/EmNudge/Domyno/wiki/Custom-Methods)
