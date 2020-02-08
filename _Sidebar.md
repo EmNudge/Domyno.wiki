@@ -1,8 +1,8 @@
-**Introduction**
+[**Introduction**](https://github.com/EmNudge/Domyno/wiki)
 * [What Is This](https://github.com/EmNudge/Domyno/wiki#what-is-this)
 * [Improvements](https://github.com/EmNudge/Domyno/wiki#what-is-this-improving-on)
 
-**Array Mimicking Methods**
+[**Array Mimicking Methods**](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods)
 * [Lazy Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#lazy-functions)
 * [Eager/Consumer Functions](https://github.com/EmNudge/Domyno/wiki/Array-Mimicking-Methods#consumer-functions)
 
