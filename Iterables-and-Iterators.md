@@ -29,7 +29,7 @@ Due to that, we can also early exit if we find some problem. `map` and `filter` 
 ```js
 import { map } from 'domyno';
 
-const mapIter = map(massiveArray, complexOperation);
+const mapIter = map(complexOperation)(massiveArray);
 
 for (const item of mapIter) {
   doStuff(item);
