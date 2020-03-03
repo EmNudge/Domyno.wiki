@@ -1,67 +1,47 @@
 # Piping & Currying
 
-A problem you may find soon enough with this library (sadly :( ) is that it is rather difficult to read many of these functions when they are wrapped around each other. You may need to filter after mapping. Normally, this is done with methods, so the code would look something like this:
+This library uses piping for function composition.
+
+Piping and currying is a technique which encourages a "data-last" approach. Every function deals with what it will do first and only then which piece of data it does that to. Furthermore, this "data-last" approach involves the function returning another function to which one would call the data with.
+
+Let's illustrate an example.
+
 ```js
-const arr = [1, 2, 3, 4, 5];
+import { map } from 'domyno';
+import { nonCurryMap } from 'donymo'; // Oh no! An imposter!
 
-const newArr = arr
-  .map(n => n ** 2)
-  .filter(n => n < 10);
+const arr = [0, 1, 2, 3];
 
-console.log(newArr);
+const iter1 = nonCurryMap(arr, n => n + 1);
+const iter2 = map(n => n + 1)(arr);
+
+console.log([...iter1]); // [1, 2, 3, 4]
+console.log([...iter2]); // [1, 2, 3, 4]
 ```
-However, the same sort of pattern with this library is a bit difficult to read
+
+They have the same output! Why would we want one over the other? Well, it provides some benefits when we're trying to compose many functions together.
+
 ```js
-import { map, filter, collect } from 'domyno';
+import { map, filter, reduce, pipe } from 'domyno';
+import { nMap, nFilter, nReduce } from 'donymo'; // only 3 functions? Maybe it's better...
 
-const arr = [1, 2, 3, 4, 5];
+const arr = [0, 1, 2, 3];
 
-const newArr = collect(filter(map(arr, n => n ** 2), n => n < 10));
+// ouch!
+const iter1 = nReduce(nFilter(nMap(arr, n => n + 1), n => n % 2 == 0), 0, (accum, curr) => accum + curr);
+const arr1 = [...iter1];
 
-console.log(newArr);
+// The syntax is a bit weird, but it's definitely more readable
+const arr2 = pipe(
+  map(n => n + 1),
+  filter(n => n % 2 == 0),
+  reduce(0, (accum, curr) => accum + curr)
+)(arr);
+
+console.log(arr1); // 6
+console.log(arr2); // 6
 ```
-To be fair, it's not the ugliest thing in the world, but it's not great. The heavy nesting makes following the execution order difficult.
 
-A grizzled FP-er may first think of piping. It's a way to compose functions such that their order is obvious and it's overall much cleaner. It involves a technique called currying where functions return functions which return values, instead of just the functions returning values.
+Piping allows us to compose functions such that their order and the data-flow is obvious (or at least more than the alternative). It involves a technique called currying where functions return functions which return values, instead of just the functions returning values.
 
-With Domyno, it looks something like this:
-```js
-import { pipeMap, pipeFilter, collect, pipe } from 'domyno';
-
-const arr = [1, 2, 3, 4, 5];
-
-const doStuff = pipe(
-  pipeMap(n => n ** 2),
-  pipeFilter(n => n < 10),
-  collect
-);
-
-const newArr = doStuff(arr);
-
-console.log(newArr);
-```
 It's a tad bit longer, but much more readable. The result of each function is passed into the other. That's why we don't explicitly have an `arr` parameter. We are passing the result of each function into the next.
-
-You may also notice the `pipe` prefix. I could have introduced a `pipeable` function, but it would have made some function names longer and it also wouldn't be obvious which functions it could easily apply to. For TS users, this would also ruin type signatures. 
-
-Instead, functions that accept firstly an iterable and then some other parameters may have a `pipe` variant that instead first accepts the other parameters and then produces a function that takes the iterable.
-
-Then comes the question of **"why wasn't everything curried by default?"**
-
-## Why No Currying By Default
-
-The functions have their syntaxes specifically to replicate the format of the JS API. Moving to currying would present an unfamiliar syntax, as array methods are data-first (the data is before the period in `arr.map()`) . Since piping may not be everyone's preferred method and the glue code to convert methods to be pipeable is extremely minimal, it was not chosen as the default.
-
-You can still write readable code without `pipe()`, it simply may require you to make intermediary variables. This is not like `Array.prototype.map`. It doesn't collect until you tell it to, even though you are assigning it to a variable. It simply is a cleaner way to store it than nesting it in other functions.
-
-```js
-import { map, filter, collect } from 'domyno';
-
-const arr = [1, 2, 3, 4, 5];
-
-const mapIter = map(arr, n => n ** 2);
-const filterIter = filter(mapIter, n => n < 10);
-const newArr = collect(filterIter); // collection happens here
-
-console.log(newArr);
-```
