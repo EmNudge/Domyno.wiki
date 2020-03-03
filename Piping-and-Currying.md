@@ -28,7 +28,17 @@ import { nMap, nFilter, nReduce } from 'donymo'; // only 3 functions? Maybe it's
 const arr = [0, 1, 2, 3];
 
 // ouch!
-const iter1 = nReduce(nFilter(nMap(arr, n => n + 1), n => n % 2 == 0), 0, (accum, curr) => accum + curr);
+const iter1 = nReduce(
+  nFilter(
+    nMap(
+      arr, 
+      n => n + 1
+    ), 
+    n => n % 2 == 0
+  ), 
+  0, 
+  (accum, curr) => accum + curr
+);
 const arr1 = [...iter1];
 
 // The syntax is a bit weird, but it's definitely more readable
@@ -44,4 +54,4 @@ console.log(arr2); // 6
 
 Piping allows us to compose functions such that their order and the data-flow is obvious (or at least more than the alternative). It involves a technique called currying where functions return functions which return values, instead of just the functions returning values.
 
-It's a tad bit longer, but much more readable. The result of each function is passed into the other. That's why we don't explicitly have an `arr` parameter. We are passing the result of each function into the next.
+It's a tad bit longer (character-wise), but much more readable. The result of each function is passed into the other. That's why we don't explicitly have an `arr` parameter. We are passing the result of each function into the next.
